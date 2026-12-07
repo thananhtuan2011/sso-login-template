@@ -1,11 +1,13 @@
-<#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false>
+<#macro registrationLayout bodyClass="" displayInfo=false displayMessage=true displayRequiredFields=false pageTitle="Sign in to your account" pageSubtitle="Enter your credentials to access your dashboard" showSocial=true>
     <!DOCTYPE html>
     <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="${url.resourcesPath}/css/login.css">
-        <title>${msg("loginTitle",(realm.displayName!''))}</title>
+        <title>Đăng nhập - BCONS</title>
+        <link rel="icon" type="image/png" href="${url.resourcesPath}/img/logo-bcons-inovation.png" />
+        <link rel="shortcut icon" type="image/png" href="${url.resourcesPath}/img/logo-bcons-inovation.png" />
+        <link rel="apple-touch-icon" href="${url.resourcesPath}/img/logo-bcons-inovation.png" />
         <link rel="stylesheet" href="${url.resourcesPath}/css/login.css">
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,7 +23,7 @@
       );
     ">
         <!-- +--------------------------------------+ -->
-        <!-- �       ANIMATED BACKGROUND           � -->
+        <!-- |       ANIMATED BACKGROUND           | -->
         <!-- +--------------------------------------+ -->
         <div class="fixed inset-0 pointer-events-none overflow-hidden"
              aria-hidden="true">
@@ -114,7 +116,7 @@
         </div>
 
         <!-- +--------------------------------------+ -->
-        <!-- �            MAIN LAYOUT              � -->
+        <!-- |            MAIN LAYOUT              | -->
         <!-- +--------------------------------------+ -->
         <div class="min-h-screen flex items-center justify-center px-4 py-16 relative z-10">
             <div class="w-full max-w-5xl flex rounded-[2rem] overflow-hidden shadow-2xl shadow-orange-200/40 animate-scale-in">
@@ -140,7 +142,6 @@
                                           d="M13 10V3L4 14h7v7l9-11h-7z" />
                                 </svg>
                             </div>
-                            <span class="text-white text-xl font-extrabold tracking-tight">login</span>
                         </div>
                     </div>
 
@@ -164,23 +165,53 @@
                             <!-- Orbiting badges -->
                             <div class="absolute inset-0 flex items-center justify-center">
                                 <div class="animate-orbit" style="--radius: 120px; --dur: 16s">
-                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg">
-                                        <span class="text-lg">??</span>
+                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg"
+                                         title="Bảo mật">
+                                        <svg class="w-5 h-5 text-white"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24"
+                                             aria-hidden="true">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                        </svg>
                                     </div>
                                 </div>
                             </div>
                             <div class="absolute inset-0 flex items-center justify-center">
                                 <div class="animate-orbit-reverse"
                                      style="--radius: 120px; --dur: 20s">
-                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg">
-                                        <span class="text-lg">??</span>
+                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg"
+                                         title="Single Sign-On">
+                                        <svg class="w-5 h-5 text-white"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24"
+                                             aria-hidden="true">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                        </svg>
                                     </div>
                                 </div>
                             </div>
                             <div class="absolute inset-0 flex items-center justify-center">
                                 <div class="animate-orbit" style="--radius: 120px; --dur: 24s">
-                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg">
-                                        <span class="text-lg">?</span>
+                                    <div class="w-10 h-10 rounded-xl bg-white/30 backdrop-blur flex items-center justify-center shadow-lg"
+                                         title="Xác thực danh tính">
+                                        <svg class="w-5 h-5 text-white"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             viewBox="0 0 24 24"
+                                             aria-hidden="true">
+                                            <path stroke-linecap="round"
+                                                  stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                                        </svg>
                                     </div>
                                 </div>
                             </div>
@@ -189,20 +220,11 @@
 
                     <!-- Bottom testimonial card -->
                     <div class="relative z-10 animate-slide-up delay-400">
-                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-5 border border-white/20">
-                            <div class="flex items-center gap-1 mb-2">
-
-                            </div>
-                            <p class="text-white/90 text-sm leading-relaxed font-medium">
-                                "Bcons Group"
-                            </p>
-                            <div class="flex items-center gap-3 mt-3">
-                                <div class="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center text-xs font-bold text-white">
-
-                                </div>
-                                <div>
-
-                                </div>
+                        <div class="bg-white/15 backdrop-blur-md rounded-2xl p-1.5 border border-white/20">
+                            <div class="w-full bg-white/90 rounded-xl px-4 py-3 flex items-center justify-center shadow-sm">
+                                <img src="${url.resourcesPath}/img/logo-new-removebg.png"
+                                     alt="Bcons Group"
+                                     class="h-20 max-w-full w-auto object-contain" />
                             </div>
                         </div>
                     </div>
@@ -229,10 +251,10 @@
                     <!-- Heading -->
                     <div class="mb-8 animate-slide-up delay-100">
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-900 tracking-tight">
-                            Sign in to your account
+                            ${pageTitle}
                         </h2>
                         <p class="text-amber-600/70 mt-2 text-sm">
-                            Enter your credentials to access your dashboard
+                            ${pageSubtitle}
                         </p>
                     </div>
                     <div class="card-body">
@@ -252,6 +274,7 @@
                     </div>
 
 
+                    <#if showSocial>
                     <!-- Divider -->
                     <div class="flex items-center gap-4 my-6 animate-fade-in delay-600">
                         <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
@@ -299,6 +322,7 @@
                             <span class="absolute -bottom-0.5 left-0 w-0 h-px bg-gradient-to-r from-orange-400 to-rose-400 group-hover:w-full transition-all duration-300"></span>
                         </a>
                     </p>
+                    </#if>
 
                     <!-- Confetti container -->
                     <div id="confettiContainer"

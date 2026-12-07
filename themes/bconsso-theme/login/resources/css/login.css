@@ -305,12 +305,34 @@
          border: 5px solid transparent;
          border-top-color: white;
      }
+#kc-container .alert {
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
 #kc-container .alert-error {
     background-color: rgb(251 113 133 / 0.15);
     border: 1px solid rgb(251 113 133 / 0.5);
-    color: rgb(251 113 133 / 1);
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    color: rgb(225 29 72 / 1);
+}
+
+#kc-container .alert-warning {
+    background-color: rgb(251 191 36 / 0.18);
+    border: 1px solid rgb(245 158 11 / 0.45);
+    color: rgb(146 64 14 / 1);
+}
+
+#kc-container .alert-info {
+    background-color: rgb(56 189 248 / 0.15);
+    border: 1px solid rgb(14 165 233 / 0.4);
+    color: rgb(3 105 161 / 1);
+}
+
+#kc-container .alert-success {
+    background-color: rgb(52 211 153 / 0.15);
+    border: 1px solid rgb(16 185 129 / 0.45);
+    color: rgb(4 120 87 / 1);
 }

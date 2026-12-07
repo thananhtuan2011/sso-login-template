@@ -4,12 +4,14 @@
       const eyeOpen = document.getElementById("eyeOpen");
       const eyeClosed = document.getElementById("eyeClosed");
 
-      togglePass.addEventListener("click", () => {
-          const isPassword = passInput.type === "password";
-          passInput.type = isPassword ? "text" : "password";
-          eyeOpen.classList.toggle("hidden", isPassword);
-          eyeClosed.classList.toggle("hidden", !isPassword);
-      });
+      if (togglePass && passInput) {
+          togglePass.addEventListener("click", () => {
+              const isPassword = passInput.type === "password";
+              passInput.type = isPassword ? "text" : "password";
+              eyeOpen?.classList.toggle("hidden", isPassword);
+              eyeClosed?.classList.toggle("hidden", !isPassword);
+          });
+      }
 
   
 
@@ -35,30 +37,33 @@
           "text-emerald-500",
       ];
 
-      passInput.addEventListener("input", () => {
-          const v = passInput.value;
-          let score = 0;
-          if (v.length >= 6) score++;
-          if (v.length >= 10) score++;
-          if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
-          if (/[^A-Za-z0-9]/.test(v)) score++;
+      if (passInput && strLabel) {
+          passInput.addEventListener("input", () => {
+              const v = passInput.value;
+              let score = 0;
+              if (v.length >= 6) score++;
+              if (v.length >= 10) score++;
+              if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+              if (/[^A-Za-z0-9]/.test(v)) score++;
 
-          bars.forEach((b, i) => {
-              b.className =
-                  "h-full strength-bar rounded-full transition-all duration-400";
-              if (i < score) {
-                  b.style.width = "100%";
-                  b.classList.add(colors[score - 1]);
-              } else {
-                  b.style.width = "0";
-              }
+              bars.forEach((b, i) => {
+                  if (!b) return;
+                  b.className =
+                      "h-full strength-bar rounded-full transition-all duration-400";
+                  if (i < score) {
+                      b.style.width = "100%";
+                      b.classList.add(colors[score - 1]);
+                  } else {
+                      b.style.width = "0";
+                  }
+              });
+
+              strLabel.textContent = v ? labels[score] || "" : "\u00A0";
+              strLabel.className =
+                  "text-xs mt-1 ml-0.5 transition-colors duration-300 " +
+                  (labelColors[score] || "text-amber-400");
           });
-
-          strLabel.textContent = v ? labels[score] || "" : "\u00A0";
-          strLabel.className =
-              "text-xs mt-1 ml-0.5 transition-colors duration-300 " +
-              (labelColors[score] || "text-amber-400");
-      });
+      }
 
       // -- Form submission with animation --
       const loginForm = document.getElementById("loginForm");
@@ -67,11 +72,13 @@
       const btnLoading = document.getElementById("btnLoading");
       const btnSuccess = document.getElementById("btnSuccess");
 
-      loginForm.addEventListener("submit", () => {
-          submitBtn.disabled = true;
-          btnText.classList.add("hidden");
-          btnLoading.classList.remove("hidden");
-      });  
+      if (loginForm && submitBtn) {
+          loginForm.addEventListener("submit", () => {
+              submitBtn.disabled = true;
+              btnText?.classList.add("hidden");
+              btnLoading?.classList.remove("hidden");
+          });
+      }
 
       // -- Confetti --
       function createConfetti() {
