@@ -35,12 +35,17 @@ function renderFtlPreview(searchParams, page = "login") {
   let template = fs.readFileSync(templatePath, "utf8");
   const pageSource = fs.readFileSync(pagePath, "utf8");
 
-  // Extract <#if section=="form">...</#if> block
-  const formMatch = pageSource.match(
-    /<#if\s+section\s*==\s*["']form["']\s*>([\s\S]*?)<\/#if>\s*<\/@layout\.registrationLayout>/i
-  ) || pageSource.match(
-    /<#if\s+section\s*==\s*["']form["']\s*>([\s\S]*?)<\/#if>/i
-  );
+  // Extract <#if section=="form">...</#if> (or up to <#elseif section == "socialProviders">)
+  const formMatch =
+    pageSource.match(
+      /<#if\s+section\s*==\s*["']form["']\s*>([\s\S]*?)<#elseif\s+section\s*==\s*["']socialProviders["']\s*>/i
+    ) ||
+    pageSource.match(
+      /<#if\s+section\s*==\s*["']form["']\s*>([\s\S]*?)<\/#if>\s*<\/@layout\.registrationLayout>/i
+    ) ||
+    pageSource.match(
+      /<#if\s+section\s*==\s*["']form["']\s*>([\s\S]*?)<\/#if>/i
+    );
   let formHtml = formMatch ? formMatch[1] : pageSource;
 
   // Extract optional <#if section=="info">...</#if> block
@@ -144,8 +149,39 @@ function renderFtlPreview(searchParams, page = "login") {
     (_, inner) => (showInfo ? inner.replace(/<#nested\s+["']info["']\s*>/i, infoHtml) : "")
   );
 
-  // Inject form section
-  let html = template.replace(/<#nested\s+["']form["']\s*>/i, formHtml);
+  // Inject form section & mock Google + Microsoft social providers for login preview
+  const previewSocialProviders = isUpdatePassword
+    ? ""
+    : `
+      <div class="flex items-center gap-4 my-6 animate-fade-in delay-600">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+          <span class="text-[11px] text-amber-400 font-semibold tracking-widest uppercase">or</span>
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+      </div>
+      <div id="kc-social-providers" class="grid grid-cols-2 gap-3 animate-slide-up delay-600">
+          <a id="social-google" href="#google-login" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#EA4335" d="M5.266 9.765C6.199 6.939 8.854 4.909 12 4.909c1.691 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115z" />
+                  <path fill="#34A853" d="M16.041 18.013A7.461 7.461 0 0112 19.091c-3.134 0-5.781-2.014-6.723-4.823l-4.04 3.067C3.193 21.294 7.265 24 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987z" />
+                  <path fill="#4A90D9" d="M19.834 21c2.195-2.048 3.62-5.097 3.62-9 0-.71-.109-1.473-.273-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21z" />
+                  <path fill="#FBBC05" d="M5.277 14.268A7.12 7.12 0 014.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 000 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067z" />
+              </svg>
+              <span class="text-sm font-semibold text-amber-800">Google</span>
+          </a>
+          <a id="social-microsoft" href="#microsoft-login" class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#F25022" d="M1 1h10.5v10.5H1z" />
+                  <path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z" />
+                  <path fill="#00A4EF" d="M1 12.5h10.5V23H1z" />
+                  <path fill="#FFB900" d="M12.5 12.5H23V23H12.5z" />
+              </svg>
+              <span class="text-sm font-semibold text-amber-800">Microsoft</span>
+          </a>
+      </div>`;
+
+  let html = template
+    .replace(/<#nested\s+["']form["']\s*>/i, formHtml)
+    .replace(/<#nested\s+["']socialProviders["']\s*>/i, previewSocialProviders);
 
   // Replace common Keycloak FreeMarker variables
   const username = searchParams.get("username") || "";

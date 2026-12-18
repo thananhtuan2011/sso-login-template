@@ -275,43 +275,7 @@
 
 
                     <#if showSocial>
-                    <!-- Divider -->
-                    <div class="flex items-center gap-4 my-6 animate-fade-in delay-600">
-                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
-                        <span class="text-[11px] text-amber-400 font-semibold tracking-widest uppercase">or</span>
-                        <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
-                    </div>
-
-                    <!-- Social Buttons -->
-                    <div class="grid grid-cols-3 gap-3 animate-slide-up delay-600">
-                        <button class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24">
-                                <path fill="#EA4335"
-                                      d="M5.266 9.765C6.199 6.939 8.854 4.909 12 4.909c1.691 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115z" />
-                                <path fill="#34A853"
-                                      d="M16.041 18.013A7.461 7.461 0 0112 19.091c-3.134 0-5.781-2.014-6.723-4.823l-4.04 3.067C3.193 21.294 7.265 24 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987z" />
-                                <path fill="#4A90D9"
-                                      d="M19.834 21c2.195-2.048 3.62-5.097 3.62-9 0-.71-.109-1.473-.273-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21z" />
-                                <path fill="#FBBC05"
-                                      d="M5.277 14.268A7.12 7.12 0 014.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 000 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067z" />
-                            </svg>
-                            <span class="text-xs font-semibold text-amber-700 hidden sm:inline">Google</span>
-                        </button>
-                        <button class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24">
-                                <path fill="#000"
-                                      d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.18 0-.36-.02-.53-.06.02-.18.04-.39.04-.56 0-1.12.535-2.22 1.235-3.03.76-.87 2.04-1.56 3.02-1.57.03.18.05.37.05.55h-.001zM20.498 17.58c-.32.72-.473 1.04-.884 1.68-.573.9-1.38 2.02-2.38 2.03-.89.01-1.12-.58-2.33-.57-1.21.01-1.46.58-2.35.57-1-.01-1.76-1.03-2.33-1.93-1.6-2.52-1.77-5.49-.78-7.07.7-1.11 1.83-1.77 2.89-1.77 1.08 0 1.76.58 2.65.58.86 0 1.39-.58 2.63-.58.91 0 1.91.49 2.6 1.34-2.29 1.25-1.92 4.52.3 5.39v.01z" />
-                            </svg>
-                            <span class="text-xs font-semibold text-amber-700 hidden sm:inline">Apple</span>
-                        </button>
-                        <button class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24">
-                                <path fill="#0078d4"
-                                      d="M0 0h11.5v11.5H0zM12.5 0H24v11.5H12.5zM0 12.5h11.5V24H0zM12.5 12.5H24V24H12.5z" />
-                            </svg>
-                            <span class="text-xs font-semibold text-amber-700 hidden sm:inline">Microsoft</span>
-                        </button>
-                    </div>
+                    <#nested "socialProviders">
 
                     <!-- Sign-up link -->
                     <p class="text-center text-sm text-amber-600 mt-8 animate-fade-in delay-700">

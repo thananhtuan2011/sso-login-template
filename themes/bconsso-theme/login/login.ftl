@@ -3,31 +3,33 @@
             <#if section=="form">
                 <!-- Form -->
                 <form id="kc-form-login" class="space-y-5" action="${url.loginAction}" novalidate method="post">
-                    <!-- Email -->
+                    <!-- Username -->
                     <div class="animate-slide-up delay-200">
-                        <label class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1.5 block">Email</label>
+                        <label for="username" class="text-xs font-semibold text-amber-700 uppercase tracking-wider mb-1.5 block">User</label>
                         <div class="relative focus-ring rounded-xl transition-shadow duration-300">
                             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400">
                                 <svg class="w-[18px] h-[18px]"
                                      fill="none"
                                      stroke="currentColor"
-                                     viewBox="0 0 24 24">
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true">
                                     <path stroke-linecap="round"
                                           stroke-linejoin="round"
                                           stroke-width="2"
-                                          d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                 </svg>
                             </span>
-                            <input id="emailInput"
-                                   type="email"
+                            <input id="username"
+                                   type="text"
                                    name="username"
                                    value="${(login.username!'')}"
-                                   placeholder="you@company.com"
+                                   placeholder="Enter your username"
+                                   autofocus
                                    class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-white/70 border-2 border-orange-100 focus:border-orange-400 focus:bg-white outline-none text-amber-900 placeholder-amber-300 text-sm font-medium transition-all duration-300"
-                                   autocomplete="email" />
+                                   autocomplete="username" />
                         </div>
-                        <p id="emailError" class="text-xs text-rose-400 mt-1 ml-1 hidden">
-                            Please enter a valid email address
+                        <p id="usernameError" class="text-xs text-rose-400 mt-1 ml-1 hidden">
+                            Please enter your username
                         </p>
                     </div>
 
@@ -56,7 +58,7 @@
                             <input id="passInput"
                                    type="password"
                                    name="password" 
-                                   placeholder="••••••••"
+                                   placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                                    class="w-full pl-11 pr-11 py-3.5 rounded-xl bg-white/70 border-2 border-orange-100 focus:border-orange-400 focus:bg-white outline-none text-amber-900 placeholder-amber-300 text-sm font-medium transition-all duration-300"
                                    autocomplete="current-password" />
                             <button type="button"
@@ -185,5 +187,62 @@
                         </button>
                     </div>
                 </form>
+            <#elseif section == "socialProviders">
+                <#if social?? && social.providers?has_content>
+                    <#if realm.password>
+                        <!-- Divider -->
+                        <div class="flex items-center gap-4 my-6 animate-fade-in delay-600">
+                            <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+                            <span class="text-[11px] text-amber-400 font-semibold tracking-widest uppercase">or</span>
+                            <div class="flex-1 h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+                        </div>
+                    </#if>
+
+                    <!-- Social Login Providers -->
+                    <#assign providerCount = social.providers?size>
+                    <div id="kc-social-providers"
+                         class="grid <#if providerCount == 1>grid-cols-1<#elseif providerCount == 2>grid-cols-2<#else>grid-cols-3</#if> gap-3 animate-slide-up delay-600">
+                        <#list social.providers as p>
+                            <a id="social-${p.alias}"
+                               href="${p.loginUrl}"
+                               class="flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-white/70 border border-orange-100 hover:border-orange-300 hover:bg-orange-50/80 hover:-translate-y-0.5 transition-all duration-300 group">
+                                <#if p.alias == "google" || (p.providerId!'') == "google">
+                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill="#EA4335"
+                                              d="M5.266 9.765C6.199 6.939 8.854 4.909 12 4.909c1.691 0 3.218.6 4.418 1.582L19.91 3C17.782 1.145 15.055 0 12 0 7.27 0 3.198 2.698 1.24 6.65l4.026 3.115z" />
+                                        <path fill="#34A853"
+                                              d="M16.041 18.013A7.461 7.461 0 0112 19.091c-3.134 0-5.781-2.014-6.723-4.823l-4.04 3.067C3.193 21.294 7.265 24 12 24c2.933 0 5.735-1.043 7.834-3l-3.793-2.987z" />
+                                        <path fill="#4A90D9"
+                                              d="M19.834 21c2.195-2.048 3.62-5.097 3.62-9 0-.71-.109-1.473-.273-2.182H12v4.637h6.436c-.317 1.559-1.17 2.766-2.395 3.558L19.834 21z" />
+                                        <path fill="#FBBC05"
+                                              d="M5.277 14.268A7.12 7.12 0 014.909 12c0-.782.125-1.533.357-2.235L1.24 6.65A11.934 11.934 0 000 12c0 1.92.445 3.73 1.237 5.335l4.04-3.067z" />
+                                    </svg>
+                                <#elseif p.alias == "apple" || (p.providerId!'') == "apple">
+                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill="#000"
+                                              d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.18 0-.36-.02-.53-.06.02-.18.04-.39.04-.56 0-1.12.535-2.22 1.235-3.03.76-.87 2.04-1.56 3.02-1.57.03.18.05.37.05.55h-.001zM20.498 17.58c-.32.72-.473 1.04-.884 1.68-.573.9-1.38 2.02-2.38 2.03-.89.01-1.12-.58-2.33-.57-1.21.01-1.46.58-2.35.57-1-.01-1.76-1.03-2.33-1.93-1.6-2.52-1.77-5.49-.78-7.07.7-1.11 1.83-1.77 2.89-1.77 1.08 0 1.76.58 2.65.58.86 0 1.39-.58 2.63-.58.91 0 1.91.49 2.6 1.34-2.29 1.25-1.92 4.52.3 5.39v.01z" />
+                                    </svg>
+                                <#elseif p.alias?lower_case?contains("microsoft") || p.alias?lower_case?contains("oidc") || p.alias?lower_case?contains("entra") || (p.providerId!'')?lower_case == "microsoft">
+                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill="#F25022" d="M1 1h10.5v10.5H1z" />
+                                        <path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z" />
+                                        <path fill="#00A4EF" d="M1 12.5h10.5V23H1z" />
+                                        <path fill="#FFB900" d="M12.5 12.5H23V23H12.5z" />
+                                    </svg>
+                                <#else>
+                                    <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              stroke-width="2"
+                                              d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                                    </svg>
+                                </#if>
+                                <span class="<#if providerCount lte 2>text-sm<#else>text-xs hidden sm:inline</#if> font-semibold text-amber-800">
+                                    <#if providerCount == 1>Continue with ${p.displayName!p.alias}<#else>${p.displayName!p.alias}</#if>
+                                </span>
+                            </a>
+                        </#list>
+                    </div>
+                </#if>
      </#if>
 </@layout.registrationLayout>
