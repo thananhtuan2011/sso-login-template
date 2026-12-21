@@ -133,10 +133,15 @@ function renderFtlPreview(searchParams, page = "login") {
   }
 
   template = template.replace(
-    /<#if\s+displayMessage\s*&&\s*message\?has_content\s*>([\s\S]*?)<\/#if>/i,
+    /<#if\s+displayMessage\s*&&\s*message\?has_content\s*>([\s\S]*?)<\/#if>\s*(?=<#nested\s+["']form["']\s*>)/i,
     (_, inner) => {
       if (!msgType) return "";
+      const showRestart = msgType === "error" || msgType === "warning";
       return inner
+        .replace(
+          /<#if\s+\(message\.type\s*==\s*'error'\s*\|\|\s*message\.type\s*==\s*'warning'\)\s*&&\s*url\?\?\s*&&\s*url\.loginRestartFlowUrl\?has_content\s*>([\s\S]*?)<\/#if>/i,
+          (__, restartInner) => (showRestart ? restartInner : "")
+        )
         .replace(/\$\{message\.type\}/g, msgType)
         .replace(/\$\{kcSanitize\(message\.summary\)\?no_esc\}/g, msgSummary);
     }
@@ -190,6 +195,8 @@ function renderFtlPreview(searchParams, page = "login") {
     [/\$\{url\.loginAction\}/g, "/preview-submit"],
     [/\$\{url\.registrationUrl\}/g, "#register"],
     [/\$\{url\.loginResetCredentialsUrl\}/g, "#forgot-password"],
+    [/\$\{url\.loginRestartFlowUrl\}/g, "/"],
+    [/\$\{msg\(\s*["']restartLoginTooltip["']\s*\)\}/g, "Restart login"],
     [/\$\{pageTitle\}/g, isUpdatePassword ? "Update password" : "Sign in to your account"],
     [/\$\{pageSubtitle\}/g, isUpdatePassword ? "Create a strong new password to protect your account" : "Enter your credentials to access your dashboard"],
     [/\$\{msg\(\s*["']loginTitle["'][\s\S]*?\)\}/g, "Sign in to Bcons SSO"],

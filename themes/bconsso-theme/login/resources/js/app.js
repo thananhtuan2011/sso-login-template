@@ -139,21 +139,3 @@
                       ?.classList.remove("ring-3", "ring-orange-200/50");
               });
           });
-const url = new URL(window.location.href);
-const isStuck = url.pathname.includes('/login-actions/authenticate');
-const hasSessionCode = url.searchParams.has('session_code');
-
-if (isStuck && !hasSessionCode) {
-    // Logout SSO tru?c d? clear session cu
-    const baseUrl = 'http://ssodev.bcons-innovation.com.vn/realms/bcons-wfl';
-    const loginUrl = baseUrl + '/protocol/openid-connect/auth'
-        + '?client_id=bcons-portal'
-        + '&response_type=code'
-        + '&redirect_uri=http://bdstest.bcons-innovation.com.vn'
-        + '&prompt=login';
-
-    window.location.href = baseUrl 
-        + '/protocol/openid-connect/logout'
-        + '?post_logout_redirect_uri=' + encodeURIComponent(loginUrl)
-        + '&client_id=bcons-portal';
-}

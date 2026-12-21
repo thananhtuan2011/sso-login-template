@@ -261,7 +261,23 @@
                         <div id="kc-container">
                             <#if displayMessage && message?has_content>
                                 <div class="alert alert-${message.type}">
-                                    ${kcSanitize(message.summary)?no_esc}
+                                    <div class="flex items-start justify-between gap-3">
+                                        <span>${kcSanitize(message.summary)?no_esc}</span>
+                                        <#if (message.type == 'error' || message.type == 'warning') && url?? && url.loginRestartFlowUrl?has_content>
+                                            <a id="reset-login"
+                                               href="${url.loginRestartFlowUrl}"
+                                               title="${msg('restartLoginTooltip')}"
+                                               class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2 opacity-90 hover:opacity-100 whitespace-nowrap">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path stroke-linecap="round"
+                                                          stroke-linejoin="round"
+                                                          stroke-width="2"
+                                                          d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                                </svg>
+                                                ${msg("restartLoginTooltip")}
+                                            </a>
+                                        </#if>
+                                    </div>
                                 </div>
                             </#if>
                             <#nested "form">
